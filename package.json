@@ -1,0 +1,33 @@
+{
+  "name": "onleen-b2b-compliance-mcp-action",
+  "version": "1.0.0",
+  "description": "GitHub Action & Model Context Protocol (MCP) Server for EU VIES VAT, Corporate LEI, SEPA IBAN, SPF/DMARC Email Security, SEC EDGAR XBRL Financials & Licensed B2B Buying Signals.",
+  "type": "module",
+  "mcpName": "io.github.onleentech-wq/b2b-compliance-intelligence",
+  "main": "dist/index.mjs",
+  "bin": {
+    "onleen-b2b-mcp": "./bin/mcp-stdio.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/onleentech-wq/b2b-compliance-kyb-action.git"
+  },
+  "homepage": "https://onleen-tools.pages.dev",
+  "keywords": [
+    "github-action",
+    "mcp",
+    "model-context-protocol",
+    "kyb",
+    "vies-vat",
+    "gleif-lei",
+    "iban",
+    "spf-dmarc",
+    "sec-edgar-xbrl",
+    "b2b-signals"
+  ],
+  "author": "Onleen Tech",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

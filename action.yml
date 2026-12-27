@@ -1,0 +1,42 @@
+name: 'Onleen B2B KYB, EU VAT, SPF DMARC & SEC Compliance Audit'
+author: 'Onleen Tech'
+description: 'Audit domain SPF/DMARC/MTA-STS grades, verify EU VIES VAT/LEI/IBANs, and check SEC XBRL financials in CI/CD.'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  rapidapi_key:
+    description: 'RapidAPI Hub subscription key for Onleen Tech B2B Compliance APIs (Free 50/mo tier supported).'
+    required: true
+  mode:
+    description: 'Audit mode to run: domain-security | email-risk | vat-verify | lei-verify | iban-verify | sec-financials'
+    required: false
+    default: 'domain-security'
+  targets:
+    description: 'Comma or newline-separated targets (domains, emails, EU VAT numbers, 20-char LEIs, IBANs, or US stock tickers).'
+    required: true
+  fail_below_score:
+    description: 'For domain-security mode: fail the workflow step if any domain scores below this 0-100 threshold (0 disables).'
+    required: false
+    default: '80'
+  fail_on_invalid:
+    description: 'Fail the workflow step if any VAT/LEI/IBAN check is invalid or if an email/domain is flagged as high risk.'
+    required: false
+    default: 'true'
+
+outputs:
+  passed:
+    description: 'true if all audited targets met compliance thresholds, otherwise false.'
+  checked_count:
+    description: 'Total number of targets audited in this run.'
+  failed_count:
+    description: 'Number of targets that failed validation or scored below threshold.'
+  lowest_score:
+    description: 'Lowest 0-100 security score observed (for domain-security mode).'
+  results_json:
+    description: 'JSON array containing normalized audit results for downstream workflow steps.'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.mjs'

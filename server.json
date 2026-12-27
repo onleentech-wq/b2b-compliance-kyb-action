@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.onleentech-wq/b2b-compliance-intelligence",
+  "title": "Onleen B2B KYB, EU VAT, SPF/DMARC Security, SEC XBRL & Buying Signals",
+  "description": "EU VAT VIES, Corporate LEI, SEPA IBAN, SPF/DMARC Risk, SEC XBRL & B2B Tenders/Funding MCP.",
+  "version": "1.0.0",
+  "websiteUrl": "https://onleen-tools.pages.dev",
+  "repository": {
+    "url": "https://github.com/onleentech-wq/b2b-compliance-kyb-action",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://onleen-b2b-mcp.onleen-api-0edcb5.workers.dev/mcp",
+      "headers": [
+        {
+          "name": "X-RapidAPI-Key",
+          "description": "Optional RapidAPI Hub key for production quotas (50 free to 100k/mo) across EU VAT/LEI/IBAN, SPF/DMARC & SEC XBRL.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "X-Apify-Token",
+          "description": "Optional Apify API token for bulk EU/UK Gov Tenders, SEC Form D + SBIR Startup Funding & Tech Hiring feeds.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
